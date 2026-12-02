@@ -62,31 +62,53 @@ public class ArraySet<E> {
 
     /** True if value is in the set.  Compare with equals, never ==. */
     public boolean contains(E value) {
-        throw new UnsupportedOperationException("contains: not written yet");
+        for (E val : items) {
+            if (val.equals(value)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** Adds value unless it is already there.
      *  Returns true if the set changed, false if value was already in it. */
     public boolean add(E value) {
-        throw new UnsupportedOperationException("add: not written yet");
+        if (contains(value)) {
+            return false;
+        }
+
+        items.add(value);
+        return true;
     }
 
     /** Removes value if it is there.
      *  Returns true if the set changed, false if value was not in it. */
     public boolean remove(E value) {
-        throw new UnsupportedOperationException("remove: not written yet");
+        if (contains(value)) {
+            return false;
+        }
+
+        items.remove(value);
+        return true;
     }
 
     // ================================================================ PART A2
 
     /** True if EVERY element of this set is also in other. */
     public boolean isSubsetOf(ArraySet<E> other) {
-        throw new UnsupportedOperationException("isSubsetOf: not written yet");
+        for (E val : items) {
+            if (other.contains(val) == false) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** True if EVERY element of other is also in this set. */
     public boolean isSupersetOf(ArraySet<E> other) {
-        throw new UnsupportedOperationException("isSupersetOf: not written yet");
+        return other.isSubsetOf(this);
     }
 
     // ================================================================ PART A3
@@ -94,17 +116,41 @@ public class ArraySet<E> {
 
     /** Everything that is in this set, in other, or in both. */
     public ArraySet<E> union(ArraySet<E> other) {
-        throw new UnsupportedOperationException("union: not written yet");
+        ArraySet output = new ArraySet();
+
+        for (E val : this.toList()) {
+            output.add(val);
+        }
+
+        for (E val : other.toList()) {
+            output.add(val);
+        }
+
+        return output;
     }
 
     /** Only what is in BOTH sets. */
     public ArraySet<E> intersection(ArraySet<E> other) {
-        throw new UnsupportedOperationException("intersection: not written yet");
+        ArraySet output = new ArraySet();
+        for (E val : this.toList()) {
+            if (other.contains(val)) {
+                output.add(val);
+            }
+        }
+
+        return output;
     }
 
     /** What is in this set but NOT in other. */
     public ArraySet<E> difference(ArraySet<E> other) {
-        throw new UnsupportedOperationException("difference: not written yet");
+        ArraySet output = new ArraySet();
+        for (E val : items) {
+            if (!other.contains(val)) {
+                output.add(val);
+            }
+        }
+
+        return output;
     }
 
     // ================================================================ EXTENSION
